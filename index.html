@@ -1,0 +1,348 @@
+<title>K&amp;P Connect Outreach Agent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap">
+<style>
+/* Layout: two-column workbench — brief on the left, draft + lawyer sign-off on the right; stacks on phones. Palette from the Kambourov deck. */
+:root{
+  --navy:#14243A; --gold:#B89A5E; --gold-ink:#8A6F38;
+  --bg:#F2F4F7; --surface:#FFFFFF; --sunk:#E8ECF2; --line:#D5DBE4;
+  --fg:#14243A; --muted:#5B677A; --ok:#2E7D5B; --warn:#A5552B;
+  --on-navy:#F2F4F7;
+  --display:"DM Serif Display",Georgia,"Times New Roman",serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --navy:#0B1524; --gold:#C9AD72; --gold-ink:#D8BE86;
+  --bg:#0F1A2A; --surface:#16243A; --sunk:#1D2E47; --line:#2A3D5A;
+  --fg:#E9EDF3; --muted:#9AA8BC; --ok:#5CC497; --warn:#E39468; --on-navy:#F2F4F7; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --navy:#0B1524; --gold:#C9AD72; --gold-ink:#D8BE86;
+  --bg:#0F1A2A; --surface:#16243A; --sunk:#1D2E47; --line:#2A3D5A;
+  --fg:#E9EDF3; --muted:#9AA8BC; --ok:#5CC497; --warn:#E39468; --on-navy:#F2F4F7; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:6px 0 6px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 24px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.panel h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px;color:var(--muted);font-weight:700}
+form{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+label{display:grid;gap:5px;font-size:13px;font-weight:500}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%}
+textarea{resize:vertical;min-height:64px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
+legend{font-size:13px;font-weight:500;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;cursor:pointer;background:var(--bg)}
+.chip input:checked+span{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.chip input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-size:13px;font-weight:500}
+.btn{font:inherit;font-weight:700;border-radius:6px;padding:11px 18px;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:var(--navy);color:var(--on-navy)}
+:root[data-theme="dark"] .btn-primary{background:var(--gold);color:#14243A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-primary{background:var(--gold);color:#14243A}}
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.status{font-size:13px;color:var(--muted)}
+/* Draft card echoes the deck's outreach slide */
+.draft{background:var(--sunk);border-radius:10px;padding:24px;display:grid;gap:10px;min-width:0}
+.draft .tag{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--gold);color:var(--gold-ink)}
+.pill.ex{border-color:var(--line);color:var(--muted)}
+.draft h3{font-size:22px;margin:0;line-height:1.25}
+.subject{font-weight:700;margin:0}
+.subject b{color:var(--gold-ink);letter-spacing:.06em;font-size:13px}
+.body{white-space:pre-wrap;margin:0;overflow-wrap:anywhere}
+.body mark{background:color-mix(in srgb,var(--gold) 28%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.use{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.check{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:10px}
+.check h4{margin:0;font-size:15px}
+.check ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.tick{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400}
+.tick input{width:auto;margin-top:4px;accent-color:var(--navy)}
+.signed{color:var(--ok);font-weight:700;font-size:13px}
+.err{color:var(--warn);font-size:13px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding:0;list-style:none}
+.steps li{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.steps li.on{border-color:var(--gold);color:var(--gold-ink)}
+footer{margin-top:28px;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.draft{transition:opacity .2s}}
+.busy .draft{opacity:.55}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">K&amp;P Connect · AI Agent 01 · Outreach</div>
+  <h1>International Outreach Drafts</h1>
+  <p class="lede">Fill in what you know about the foreign firm. The agent writes a short first-contact email in British English using only the approved Kambourov &amp; Partners facts below, and flags anything a lawyer must check before it goes out.</p>
+
+  <ol class="steps" aria-label="Workflow">
+    <li id="st1" class="on">01 Pick target</li>
+    <li id="st2" class="on">02 Approved facts</li>
+    <li id="st3">03 Write draft</li>
+    <li id="st4">04 Lawyer sign-off</li>
+  </ol>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="briefH">
+      <h2 id="briefH">Outreach brief</h2>
+      <form id="brief">
+        <div class="row2">
+          <label>Partner name<input id="partner" placeholder="e.g. Anna Weber"></label>
+          <label>Their firm<input id="firm" placeholder="e.g. Weber &amp; Lang LLP"></label>
+        </div>
+        <div class="row2">
+          <label>Country
+            <select id="country">
+              <option>United Kingdom</option><option>Germany</option><option>Austria</option>
+              <option>France</option><option>Netherlands</option><option>United States</option><option>Other</option>
+            </select>
+          </label>
+          <label>Draft type
+            <select id="kind">
+              <option value="referral">Potential referral partnership</option>
+              <option value="opportunity">Relevant cross-border opportunity</option>
+              <option value="followup">Polite follow-up (no reply yet)</option>
+            </select>
+          </label>
+        </div>
+        <fieldset>
+          <legend>Matching practice areas</legend>
+          <div class="chips" id="areas">
+            <label class="chip"><input type="checkbox" value="M&amp;A" checked><span>M&amp;A</span></label>
+            <label class="chip"><input type="checkbox" value="Banking and finance" checked><span>Banking &amp; finance</span></label>
+            <label class="chip"><input type="checkbox" value="Disputes" checked><span>Disputes</span></label>
+            <label class="chip"><input type="checkbox" value="Corporate and commercial"><span>Corporate</span></label>
+            <label class="chip"><input type="checkbox" value="Foreign investment in Bulgaria"><span>Foreign investment</span></label>
+          </div>
+        </fieldset>
+        <label>Public signal you found <small>From the Opportunity Finder: public news only</small>
+          <textarea id="signal" placeholder="e.g. Firm announced a new Eastern Europe desk in October 2026"></textarea>
+        </label>
+        <div class="row2">
+          <label>Your name<input id="sender" placeholder="[Name]"></label>
+          <label>Length
+            <select id="len"><option value="short">Short (~90 words)</option><option value="standard" selected>Standard (~130 words)</option></select>
+          </label>
+        </div>
+        <details>
+          <summary>Approved firm facts (the agent may use only these)</summary>
+          <label style="margin-top:10px">Edit if the firm approves new facts
+            <textarea id="facts" rows="6"></textarea>
+          </label>
+        </details>
+        <div class="actions">
+          <button class="btn btn-primary" id="go" type="submit">Write draft</button>
+          <button class="btn btn-ghost" id="stop" type="button" hidden>Stop</button>
+          <span class="status" id="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="draftH">
+      <h2 id="draftH">Draft</h2>
+      <article class="draft" id="draft">
+        <div class="tag"><span class="eyebrow" id="dLabel">Outreach draft</span><span class="pill ex" id="dPill">Example</span></div>
+        <h3 id="dTitle">Potential referral partnership</h3>
+        <p class="subject"><b>SUBJECT:</b> <span id="dSubject"></span></p>
+        <p class="body" id="dBody"></p>
+        <p class="use" id="dUse"></p>
+      </article>
+
+      <div class="check" id="check">
+        <h4>Lawyer sign-off</h4>
+        <div id="flagsWrap"><p class="status" style="margin:0 0 4px">Check before sending:</p><ul id="flags"></ul></div>
+        <label class="tick"><input type="checkbox" id="c1"> Placeholders replaced and names spelled correctly</label>
+        <label class="tick"><input type="checkbox" id="c2"> Every fact about the firm is approved and accurate</label>
+        <label class="tick"><input type="checkbox" id="c3"> Reviewed and approved by a Kambourov &amp; Partners lawyer</label>
+        <div class="actions">
+          <button class="btn btn-primary" id="copy" type="button" disabled>Copy email</button>
+          <span class="status" id="copyStatus" aria-live="polite"></span>
+        </div>
+        <textarea id="fallback" rows="6" hidden aria-label="Email text to copy"></textarea>
+      </div>
+    </section>
+  </div>
+
+  <footer>Group Project 2 prototype for the Kambourov &amp; Partners strategy deck (slide 16). Drafts are suggestions only; nothing is sent from this page.</footer>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const DEFAULT_FACTS = [
+    "Kambourov & Partners is a Bulgarian law firm based in Sofia, established in 1988.",
+    "Advises local and international businesses across key areas of business law.",
+    "Practice includes M&A, banking and finance, and disputes.",
+    "Positioning: a trusted Bulgarian legal partner for international business.",
+    "Key message: Bulgarian expertise. International perspective."
+  ].join("\n");
+  const KIND = {
+    referral: { title: "Potential referral partnership", use: "International law firm / referral contact" },
+    opportunity: { title: "Relevant cross-border opportunity", use: "Firm with relevant corporate / investment work" },
+    followup: { title: "Polite follow-up", use: "Contact who has not replied yet" }
+  };
+
+  // Remember the facts and sender per viewer (convenience only)
+  const store = {
+    get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+    set(k,v){ try { localStorage.setItem(k,v); } catch {} }
+  };
+  $("facts").value = store.get("kp-facts") || DEFAULT_FACTS;
+  $("sender").value = store.get("kp-sender") || "";
+
+  let current = null;
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  // Highlight [placeholders] so the reviewer sees what to replace
+  function renderBody(text){
+    $("dBody").innerHTML = esc(text).replace(/\[[^\]\n]{1,80}\]/g, m => "<mark>" + m + "</mark>");
+  }
+  function brief(){
+    return {
+      partner: $("partner").value.trim(),
+      firm: $("firm").value.trim(),
+      country: $("country").value,
+      kind: $("kind").value,
+      areas: [...document.querySelectorAll("#areas input:checked")].map(i => i.value),
+      signal: $("signal").value.trim(),
+      sender: $("sender").value.trim(),
+      len: $("len").value,
+      facts: $("facts").value.trim()
+    };
+  }
+  function show(d, isExample){
+    current = d;
+    $("dTitle").textContent = KIND[d.kind]?.title || "Outreach draft";
+    $("dUse").textContent = "Use: " + (KIND[d.kind]?.use || "");
+    $("dSubject").textContent = d.subject;
+    renderBody(d.body);
+    $("dPill").textContent = isExample ? "Example" : (d.source === "template" ? "Template draft" : "AI draft · needs review");
+    $("dPill").className = "pill" + (isExample ? " ex" : "");
+    const flags = $("flags"); flags.textContent = "";
+    (d.checks || []).forEach(t => { const li = document.createElement("li"); li.textContent = t; flags.append(li); });
+    $("flagsWrap").hidden = !(d.checks || []).length;
+    ["c1","c2","c3"].forEach(id => $(id).checked = false);
+    $("st3").classList.toggle("on", !isExample);
+    $("st4").classList.remove("on");
+    $("copyStatus").textContent = ""; $("fallback").hidden = true;
+    gate();
+  }
+  function gate(){
+    const ok = current && ["c1","c2","c3"].every(id => $(id).checked);
+    $("copy").disabled = !ok;
+    $("st4").classList.toggle("on", !!ok);
+    $("copyStatus").textContent = ok ? "" : $("copyStatus").textContent;
+    if (ok) { $("copyStatus").innerHTML = '<span class="signed">Signed off. Ready to copy.</span>'; }
+  }
+  ["c1","c2","c3"].forEach(id => $(id).addEventListener("change", gate));
+
+  // Template fallback: works without Claude, uses only the approved facts
+  function templateDraft(b){
+    const name = b.partner || "[Partner Name]";
+    const firm = b.firm || "[Firm Name]";
+    const me = b.sender || "[Name]";
+    const areas = b.areas.length ? listJoin(b.areas.map(a => a === "M&A" ? a : lowerFirst(a))) : "[practice areas]";
+    const sig = b.signal ? `I noticed ${firm} ${lowerFirst(b.signal).replace(/\.$/,"")}. ` : "";
+    let subject, body;
+    if (b.kind === "referral") {
+      subject = "Exploring a Bulgaria referral partnership";
+      body = `Dear ${name},\n\nI am reaching out from Kambourov & Partners, a Bulgarian law firm advising local and international businesses across key areas of business law. ${sig}\n\nWe would welcome connecting with ${firm} to explore mutual support on Bulgarian and cross-border work, including ${areas}. Would you be available for a short introductory call?\n\nKind regards,\n${me} | Kambourov & Partners`;
+    } else if (b.kind === "opportunity") {
+      subject = "Bulgarian legal support for your cross-border matters";
+      body = `Dear ${name},\n\n${sig || `I noticed ${firm} advises on international corporate and investment matters. `}Kambourov & Partners can serve as your local contact for Bulgarian law.\n\nOur practice covers ${areas}. Happy to arrange a brief call to discuss cooperation.\n\nBest regards,\n${me} | Kambourov & Partners`;
+    } else {
+      subject = "Following up: Bulgarian legal support";
+      body = `Dear ${name},\n\nI wanted to follow up on my earlier note about cooperation between ${firm} and Kambourov & Partners on Bulgarian and cross-border matters.\n\nIf a short call would be useful, I would be glad to find a time that suits you.\n\nKind regards,\n${me} | Kambourov & Partners`;
+    }
+    body = body.replace(/ \n/g,"\n").replace(/\n{3,}/g,"\n\n");
+    const checks = [];
+    if (!b.partner || !b.firm) checks.push("Add the partner's name and firm.");
+    if (b.signal) checks.push("Confirm the public signal is accurate and recent: " + b.signal);
+    checks.push("Confirm the listed practice areas are current.");
+    return { kind: b.kind, subject, body, checks, source: "template" };
+  }
+  function listJoin(a){ return a.length < 2 ? a.join("") : a.slice(0,-1).join(", ") + " and " + a[a.length-1]; }
+  function lowerFirst(s){ return s.charAt(0).toLowerCase() + s.slice(1); }
+
+  function prompt(b){
+    return `You are K&P Connect, the outreach drafting assistant for Kambourov & Partners, a Bulgarian law firm. Write ONE first-contact email to a lawyer at a foreign law firm.
+
+RULES
+- British English. Professional, warm, plain. No hype, no superlatives, no claims of results, rankings or client names.
+- Use ONLY the approved firm facts below for anything about Kambourov & Partners. Do not invent facts.
+- Use the public signal (if given) once, factually, to explain why you are writing. Do not exaggerate it.
+- Keep the body to about ${b.len === "short" ? 90 : 130} words. Short paragraphs separated by blank lines.
+- End with one soft call to action (a short call) and a sign-off: "Kind regards," then a new line "${b.sender || "[Name]"} | Kambourov & Partners".
+- If the partner name or firm is missing, use the placeholders [Partner Name] / [Firm Name]. Put any other detail you cannot confirm in square brackets too.
+- Draft type: ${KIND[b.kind].title}.${b.kind === "followup" ? " This is a follow-up to an earlier email with no reply; keep it brief and polite." : ""}
+
+APPROVED FIRM FACTS
+${b.facts}
+
+TARGET
+Partner: ${b.partner || "(unknown)"}
+Firm: ${b.firm || "(unknown)"}
+Country: ${b.country}
+Matching practice areas: ${b.areas.join(", ") || "(none selected)"}
+Public signal: ${b.signal || "(none)"}
+
+Reply with only a JSON object:
+{"subject": "max 9 words", "body": "the email text with \\n line breaks", "checks": ["2-4 short items a lawyer must verify before sending, e.g. the signal's accuracy"]}`;
+  }
+
+  let sample = null, ctl = null;
+  window.claude?.use?.("sample").then(s => { sample = s; }).catch(() => {});
+
+  $("brief").addEventListener("submit", async e => {
+    e.preventDefault();
+    const b = brief();
+    store.set("kp-facts", b.facts); store.set("kp-sender", b.sender);
+    if (!sample) { show(templateDraft(b)); $("status").textContent = "Template draft (AI not available in this view)."; return; }
+    ctl = new AbortController();
+    $("go").disabled = true; $("stop").hidden = false; document.body.classList.add("busy");
+    $("status").textContent = "Writing draft…";
+    try {
+      const d = await sample.json(prompt(b), { signal: ctl.signal, cache: false });
+      if (!d || typeof d.subject !== "string" || typeof d.body !== "string") throw { code: "invalid_json" };
+      show({ kind: b.kind, subject: d.subject, body: d.body, checks: Array.isArray(d.checks) ? d.checks.map(String).slice(0,5) : [], source: "ai" });
+      $("status").textContent = "Draft ready. Review it below.";
+    } catch (err) {
+      const c = err && err.code;
+      if (c === "cancelled") { $("status").textContent = "Stopped."; }
+      else if (c === "not_granted" || c === "sampling_disabled" || c === "capability_disabled" || c === "not_declared") {
+        sample = null; show(templateDraft(b)); $("status").textContent = "AI not allowed here, so this is a template draft.";
+      } else if (c === "rate_limited") { $("status").innerHTML = '<span class="err">Too many requests. Wait a minute, then try again.</span>'; }
+      else { show(templateDraft(b)); $("status").innerHTML = '<span class="err">The AI draft failed, so this is a template draft. You can try again.</span>'; }
+    } finally {
+      $("go").disabled = false; $("stop").hidden = true; document.body.classList.remove("busy");
+    }
+  });
+  $("stop").addEventListener("click", () => ctl?.abort());
+
+  $("copy").addEventListener("click", async () => {
+    if (!current) return;
+    const text = "Subject: " + current.subject + "\n\n" + current.body;
+    try { await navigator.clipboard.writeText(text); $("copyStatus").innerHTML = '<span class="signed">Copied. Paste it into your email.</span>'; }
+    catch { const f = $("fallback"); f.hidden = false; f.value = text; f.focus(); f.select(); $("copyStatus").textContent = "Select and copy the text below."; }
+  });
+
+  // Opening state: the deck's slide 16 draft, marked as an example
+  show({
+    kind: "referral",
+    subject: "Exploring a Bulgaria referral partnership",
+    body: "Dear [Partner Name],\n\nI am reaching out from Kambourov & Partners, a Bulgarian law firm advising local and international businesses across key areas of business law.\n\nWe would welcome connecting with [Firm Name] to explore mutual support on Bulgarian and cross-border work. Would you be available for a short introductory call?\n\nKind regards,\n[Name] | Kambourov & Partners",
+    checks: ["Replace the placeholders.", "Confirm why this firm is a good match."]
+  }, true);
+})();
+</script>
